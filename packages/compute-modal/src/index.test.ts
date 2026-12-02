@@ -100,7 +100,9 @@ class FakeSandbox extends Sandbox {
 	execImpl: (command: string[]) => ProcessFixture = () => processResult();
 
 	constructor(tags: Record<string, string> = {}) {
-		super(makeClient(), 'sb-fake');
+		super({ client: makeClient(), sandboxId: 'sb-fake' } as unknown as ConstructorParameters<
+			typeof Sandbox
+		>[0]);
 		this.tags = tags;
 		vi.spyOn(this.filesystem, 'readText').mockImplementation(async (path) => {
 			const value = this.files.get(path);
@@ -263,9 +265,15 @@ describe('ModalCompute', () => {
 		function makeSdkWorld() {
 			const world = makeWorld();
 			vi.mocked(world.client.sandboxes.create).mockRestore();
-			const createRpc = vi
-				.spyOn(world.client.cpClient, 'sandboxCreate')
-				.mockResolvedValue({ sandboxId: 'sb-sdk' });
+			// modal >= 0.11 creates CPU sandboxes through the V2 API by default.
+			const createRpc = vi.spyOn(world.client.cpClient, 'sandboxCreateV2').mockResolvedValue({
+				sandboxId: 'sb-sdk',
+				tunnels: [],
+				taskId: 'ta-sdk',
+				metadata: undefined,
+				commandRouterAccess: undefined,
+				sandboxToken: '',
+			});
 			return { ...world, createRpc };
 		}
 

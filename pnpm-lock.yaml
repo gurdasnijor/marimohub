@@ -241,8 +241,8 @@ catalogs:
       specifier: ^1.17.0
       version: 1.17.0
     modal:
-      specifier: ^0.9.0
-      version: 0.9.0
+      specifier: ^0.11.2
+      version: 0.11.2
     oauth4webapi:
       specifier: ^3.8.6
       version: 3.8.6
@@ -1122,7 +1122,7 @@ importers:
         version: 0.0.7
       modal:
         specifier: 'catalog:'
-        version: 0.9.0
+        version: 0.11.2
     devDependencies:
       '@marimo-hub/tsconfig':
         specifier: workspace:*
@@ -7191,8 +7191,8 @@ packages:
   mitt@3.0.1:
     resolution: {integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==}
 
-  modal@0.9.0:
-    resolution: {integrity: sha512-kCXcdJkhbJorf/q/6T9Wdlg6in9JmRnCNQnV6rVBMyeqNV/iXI6BYk4IzY4cvZ6dbauNeDMjk/Q08cbxvoIaXg==}
+  modal@0.11.2:
+    resolution: {integrity: sha512-niCPjxpacby5aWDKE5uq0hvYGZJ1md0vRhSxIZYsozSi2Y6ddEdoaXYFjh/zI6cczhIW5uL3m+juhsxaO8yd0Q==}
 
   module-details-from-path@1.0.4:
     resolution: {integrity: sha512-EGWKgxALGMgzvxYF1UyGTy0HXX/2vHLkw6+NvDKW2jypWbHpjQuj4UMcqQWXHERJhVGKikolT06G3bcKe4fi7w==}
@@ -13511,8 +13511,9 @@ snapshots:
 
   mitt@3.0.1: {}
 
-  modal@0.9.0:
+  modal@0.11.2:
     dependencies:
+      '@grpc/grpc-js': 1.14.5
       cbor-x: 1.6.4
       long: 5.3.2
       nice-grpc: 2.1.16
